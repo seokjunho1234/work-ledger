@@ -1,0 +1,6 @@
+.DS_Store
+.env*
+*.mp4
+*.json
+*.tar
+node_modules/

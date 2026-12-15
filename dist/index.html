@@ -1,0 +1,665 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<link rel="preload" href="Bold.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#1a6d53">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon192.png">
+<link rel="apple-touch-icon" href="/icon192.png">
+<script defer src="/install.js"></script>
+<title>우리 작업 장부</title>
+<link rel="apple-touch-startup-image" href="/launch-1125-2436.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/launch-750-1624.png" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/launch-1170-2532.png" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/launch-1179-2556.png" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/launch-1206-2622.png" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/launch-828-1792.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/launch-1242-2688.png" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/launch-1284-2778.png" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/launch-1290-2796.png" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/launch-1320-2868.png" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/launch-750-1334.png" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/launch-640-1136.png" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/launch-1242-2208.png" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="apple-touch-startup-image" href="/launch-1260-2736.png" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)">
+<link rel="preload" as="style" href="report.css">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+html,body{background:#e6f6ee;color-scheme:light;margin:0}
+#launch{position:fixed;inset:0;z-index:9999;background:#e6f6ee;color:#13583f;display:grid;place-content:center;justify-items:center;text-align:center;font:18px/1.5 system-ui,sans-serif;pointer-events:none}
+#launch svg{width:118px;height:118px;animation:sway 1.6s ease-in-out infinite;transform-origin:50% 80%}
+#launch b{font-size:27px;letter-spacing:-1px;margin:20px 0 5px}
+#launchDots{display:flex;gap:8px;margin-top:26px}
+#launchDots i{height:8px;width:8px;background:#278365;border-radius:50%;animation:hop 1s ease-in-out infinite}
+#launchDots i:nth-child(2){animation-delay:.14s}
+#launchDots i:last-child{animation-delay:.28s}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg) translateY(-5px)}}
+@keyframes hop{0%,60%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){#launch svg,#launchDots i{animation:none}}
+</style>
+<body>
+<div id="launch" role="status">
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="12" fill="#1a6d53"/><path d="M18 20Q6 20 6 9Q18 8 18 20M18 18Q18 6 30 6Q30 18 18 18" fill="#bfefac"/><path d="M18 16v7" stroke="#bfefac" stroke-width="2"/><path d="M8 20h20Q27 32 18 32T8 20" fill="#fff"/><path d="M15 24v1m6-1v1" stroke="#14533e" stroke-width="2" stroke-linecap="round"/></svg>
+<b>우리 작업 장부</b>
+<span id="cheer">오늘도 수고 많으세요 ♡</span>
+<div id="launchDots" aria-hidden="true"><i></i><i></i><i></i></div>
+</div>
+<script>
+(() => {
+ const cover = document.getElementById('launch');
+ const phrases = ['오늘도 수고 많으세요 ♡','오늘도 좋은 하루 보내세요','오늘도 건강이 먼저예요','오늘 하루도 파이팅!','잠깐 쉬어 가셔도 좋아요'];
+ document.getElementById('cheer').textContent = phrases[Math.floor(Math.random()*phrases.length)];
+ document.addEventListener('DOMContentLoaded', () => {
+   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+   if (reduced || !cover.animate) return cover.remove();
+   cover.animate([{opacity:1},{opacity:0}],{duration:420,fill:'forwards'}).onfinish=()=>cover.remove();
+ }, {once:true});
+})();
+</script>
+<link rel="stylesheet" href="report.css">
+<header><div><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="12" fill="#1a6d53"/><path d="M18 20Q6 20 6 9Q18 8 18 20M18 18Q18 6 30 6Q30 18 18 18" fill="#bfefac"/><path d="M18 16v7" stroke="#bfefac" stroke-width="2"/><path d="M8 20h20Q27 32 18 32T8 20" fill="#fff"/><path d="M15 24v1m6-1v1" stroke="#14533e" stroke-width="2" stroke-linecap="round"/></svg><strong>작업 장부</strong><button id="installApp" aria-label="작업 장부 앱 설치하기">앱 설치하기</button></div></header>
+<dialog id="installHelp" aria-labelledby="helpTitle">
+<h2 id="helpTitle">홈 화면에 작업 장부 추가</h2>
+<p>갤럭시에서 평소 장부를 쓰는 브라우저로 열어 주세요.</p>
+<p><b>크롬</b><br>오른쪽 위 ⋮ → 홈 화면에 추가 → 앱 설치 또는 바로가기 만들기</p>
+<p><b>삼성 인터넷</b><br>아래 ☰ → 현재 페이지 추가 → 홈 화면</p>
+<p class="muted">카톡에서 열었다면 외부 브라우저로 열어 주세요. 다른 브라우저에서는 기존 기록이 보이지 않을 수 있어요.</p>
+<form method="dialog"><button class="primary">확인</button></form></dialog>
+<main>
+
+<nav aria-label="장부 메뉴"><a id="entryTab" href="#entry">수량 입력</a><a id="reportTab" href="#report">월별 정산</a></nav>
+<div class="grid">
+<section id="entryPanel"><form id="entryForm">
+<div class="entry-date">
+  <label for="day">작업 날짜</label>
+  <div class="date-field">
+    <span id="dayText" aria-hidden="true"></span>
+    <span id="dayNote" class="calendar-note muted" aria-live="polite"></span>
+    <input type="date" id="day" aria-describedby="dayNote" required>
+  </div>
+</div>
+<div class="day-actions"><button type="button" data-offset="-1">어제</button><button type="button" data-offset="0">오늘</button><button type="button" data-offset="1">내일</button></div>
+<div id="quantities" style="margin-top:16px"></div><div class="entry-save"><div class="entry-preview" role="status" aria-live="polite"><span><span id="dayScope"></span>총 중량 <strong id="entryWeight">0 kg</strong></span><span>예상 금액 <strong id="entryAmount">0원</strong></span></div><button class="primary">💾 수량 저장하기</button><button type="button" id="deleteRecord" hidden>기록 삭제</button><p id="entryStatus" class="status" role="status"></p></div></form></section>
+<section id="reportPanel"><div class="month-picker" role="group" aria-label="정산 월 선택">
+  <div class="month-fields">
+    <select id="reportYear" aria-label="정산 연도"></select>
+    <select id="reportMonth" aria-label="정산 월"></select>
+  </div>
+  <div class="month-actions">
+    <button type="button" id="prevMonth">이전 달</button>
+    <button type="button" id="currentMonth">이번 달</button>
+    <button type="button" id="nextMonth">다음 달</button>
+  </div>
+</div>
+<div class="money">
+<div class="balance"><div><small id="summaryTitle"></small><strong id="total"></strong></div><span id="comparison" hidden></span></div>
+<div class="stats">
+<div>작업 일수<b id="workDays"></b></div>
+<div>총 중량<b id="weight"></b></div>
+<div>하루 평균<b id="average"></b></div>
+<div><label>월말 예상 <select aria-label="목표 작업일" id="targetDays"></select></label><b id="estimate"></b></div>
+</div></div><div class="exports"><button id="saveImage">🖼️ 장부 사진(PNG) 저장하기</button><button id="copySummary">📋 정산 요약 복사</button><button type="button" id="ratesToggle" aria-expanded="false" aria-controls="ratesEditor">⚙️ 단가 수정</button></div>
+<p id="imageStatus" class="muted" role="status"></p><textarea id="manualCopy" readonly hidden aria-label="정산 요약 직접 복사"></textarea>
+
+
+<div><div id="ratesEditor" hidden><p class="muted" style="margin-top:12px"><span id="ratesMonthLabel"></span> 단가를 수정합니다. 선택한 날부터 다음 변경 전까지 적용됩니다.</p><form id="ratesForm"><label for="rateDate">적용 시작일</label> <input id="rateDate" type="date" required><div id="rateFields" style="margin-top:12px"></div><button class="primary">단가 저장</button></form></div><p id="rateStatus" class="status" role="status" hidden></p></div>
+</section>
+</div>
+<div class="sheet" id="history" tabindex="0" role="region" aria-label="월별 작업 기록표"><div class="chart-card"><div class="chart-heading"><h2>일별 작업량</h2><span id="mean"></span></div>
+<div id="chart" tabindex="0" aria-label="작업일별 중량, 킬로그램"></div>
+</div><div class="records"><div class="record-heading"><h2 id="tableTitle"></h2><div class="filters"><button id="worked" aria-pressed="true">작업한 날만 보기</button><button id="allDays" aria-pressed="false">전체 날짜</button></div></div>
+<p id="emptyDays" hidden>저장된 기록이 없어요. 전체 날짜에서 작업일을 선택하세요.</p>
+<p id="holidayCoverage" class="muted" hidden>음력 공휴일은 2000~2100년까지 표시됩니다.</p><p class="sheet-hint muted">표를 좌우로 밀면 모든 품목과 금액이 보여요.</p><div class="sheet-scroll" tabindex="0" aria-label="날짜별 작업 기록"><table aria-labelledby="tableTitle"><colgroup><col class="date-col"><col class="quantity-col" span="5"><col class="sum-col"><col class="amount-col"></colgroup><thead id="tableHead"></thead><tbody id="records"></tbody><tfoot id="tableFoot"></tfoot></table></div><details id="reportDetails"><summary>품목별 합계 보기</summary><div id="breakdown"></div></details></div></div><footer><p id="offlineStatus" class="muted" role="status"></p><details><summary>장부 백업 및 복원</summary><div class="backup-actions"><button type="button" id="exportBackup">백업 저장(JSON)</button><button type="button" id="importBackup">백업 불러오기</button><input type="file" id="backupFile" accept=".json,application/json" hidden></div><p id="backupStatus" class="status" role="status"></p><p class="muted">이 브라우저에 저장됩니다. 기기를 바꾸기 전에 백업을 저장해 주세요.</p></details></footer>
+</main>
+<dialog id="quantityPad" class="numeric-dialog" aria-labelledby="padTitle">
+<h2 id="padTitle"></h2>
+<input id="padValue" type="text" inputmode="none" readonly autocomplete="off" aria-label="작업 수량(kg)" aria-describedby="padStatus" placeholder="0">
+<p id="padStatus" class="status" role="status">소수점은 점(.)을 눌러 입력하세요.</p>
+<div class="numeric-keys" id="padKeys"></div><button type="button" id="padClear">전체 지우기 (C)</button><p id="padPreview" role="status" aria-live="polite"></p>
+<div class="numeric-actions"><button type="button" id="padCancel">취소</button><button type="button" class="primary" id="padApply">입력 완료</button></div>
+</dialog>
+<dialog id="photoPreview" aria-label="장부 사진 미리보기"><form method="dialog"><button>닫기</button><a id="downloadPhoto">사진 다운로드</a></form><p>사진을 길게 눌러 저장하거나 공유하세요.</p><img id="photo" alt="월별 작업 장부 사진"></dialog>
+<script src="report.js"></script><script src="ledger-data.js"></script>
+<script>
+const el = id => document.getElementById(id);
+const items = ['일반','삼계','수입','수입봉','봉'];
+const key = 'work-ledger-excel-2026-12-v1';
+let data = {"days":{},"rates":[3400,4400,2700,2200,2600]};
+let storageUnreadable = false;
+try {
+  const saved = localStorage.getItem(key);
+  data = normalizeLedger(saved ? JSON.parse(saved) : data);
+} catch {
+  data = normalizeLedger(data);
+  storageUnreadable = true;
+  el('backupStatus').closest('details').open = true;
+  el('backupStatus').textContent = '저장된 기록을 읽지 못했습니다. 백업 파일을 불러오거나 브라우저 저장 설정을 확인해 주세요.';
+}
+const format = new Intl.NumberFormat('ko-KR',{maximumFractionDigits:2});
+const won = new Intl.NumberFormat('ko-KR',{maximumFractionDigits:0});
+function makeNumberRows(container, prefix, unit) {
+  el(container).innerHTML = items.map((item,i) =>
+    '<div class="row"><strong>'+item+(prefix==='q' ? '<small id="price'+i+'"></small>' : '')+'</strong><span><button type="button" class="quantity-value" id="'+prefix+'Button'+i+'" aria-haspopup="dialog">입력</button><span class="quantity-unit">'+unit+'</span><input type="hidden" id="'+prefix+i+'"></span></div>').join('');
+}
+makeNumberRows('quantities','q','kg');
+makeNumberRows('rateFields','r','원/kg');
+const pad = el('quantityPad');
+const padValue = el('padValue');
+let activeField = {prefix:'q',index:0};
+let replaceValue = false;
+let decimalKey;
+let lastPadValue = '';
+const padPattern = () => rateMode() ? /^\d{0,7}$/ : /^\d{0,7}(?:\.\d{0,2})?$/;
+const rateMode = () => activeField.prefix === 'r';
+const padHint = () => rateMode() ? '단가를 원 단위로 입력하세요.' : '소수점은 점(.)을 눌러 입력하세요.';
+const reportInputError = () => {
+  const value = padValue.value.trim();
+  if (rateMode()) return /^\d{1,7}$/.test(value) ? '' : '쉼표나 소수점 없이 숫자만 입력하세요. 예: 3400';
+  if (value.includes(',')) return '쉼표(,) 대신 소수점(.)을 써 주세요. 예: 12.5';
+  return value && !/^(?:\d{1,7}(?:\.\d{1,2})?|\.\d{1,2})$/.test(value)
+    ? '소수 둘째 자리까지 입력해 주세요. 예: 12.50' : '';
+};
+const keys = ['1','2','3','4','5','6','7','8','9','.','0','⌫'];
+keys.forEach(key => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = key;
+  if (key === '.') {
+    decimalKey = button;
+    button.setAttribute('aria-label','소수점');
+  }
+  if (key === '⌫') button.setAttribute('aria-label','한 자리 지우기');
+  button.onclick = () => {
+    const current = replaceValue && key !== '⌫' ? '' : padValue.value;
+    replaceValue = false;
+    if (key === '⌫') padValue.value = current.slice(0,-1);
+    else if (key === '.') {
+      if (!rateMode() && !current.includes('.')) padValue.value = (current || '0')+'.';
+    } else {
+      const pattern = rateMode() ? /^\d{0,7}$/ : /^\d{0,7}(?:\.\d{0,2})?$/;
+      if (pattern.test(current+key)) padValue.value = current === '0' ? key : current+key;
+    }
+    lastPadValue = padValue.value;
+    updateEntryPreview(true);
+    el('padStatus').textContent = padHint();
+  };
+  el('padKeys').append(button);
+});
+function setNumber(prefix, i, value) {
+  el(prefix+i).value = value;
+  const button = el(prefix+'Button'+i);
+  const isRate = prefix === 'r';
+  button.textContent = value === '' ? '입력' : isRate ? won.format(value) : String(value);
+  const label = items[i]+(isRate ? ' 단가' : ' 수량');
+  button.setAttribute('aria-label',label+(value === '' ? ' 입력' : ' '+button.textContent+' 수정'));
+}
+for (const prefix of ['q','r']) {
+  items.forEach((item,i) => {
+    el(prefix+'Button'+i).onclick = () => {
+      activeField = {prefix,index:i};
+      el('padTitle').textContent = item+(rateMode() ? ' 단가 (원/kg)' : ' 수량 (kg)');
+      padValue.setAttribute('aria-label',el('padTitle').textContent);
+      padValue.value = el(prefix+i).value;
+      lastPadValue = padValue.value;
+      decimalKey.hidden = rateMode();
+      el('padStatus').textContent = padHint();
+      replaceValue = true;
+      pad.showModal();
+      updateEntryPreview(true);
+      padValue.select();
+    };
+  });
+}
+el('padCancel').onclick = () => pad.close();
+pad.addEventListener('close', () => updateEntryPreview());
+el('padClear').onclick = () => {
+  padValue.value = '';
+  lastPadValue = '';
+  replaceValue = false;
+  el('padStatus').textContent = padHint();
+  updateEntryPreview(true);
+};
+el('padApply').onclick = () => {
+  const error = reportInputError();
+  if (error) {
+    el('padStatus').textContent = error;
+    return;
+  }
+  const value = padValue.value.trim();
+  setNumber(activeField.prefix, activeField.index, value === '' ? '' : Number(value));
+  pad.close();
+};
+padValue.oninput = () => {
+  replaceValue = false;
+  if (!padPattern().test(padValue.value)) {
+    padValue.value = lastPadValue;
+    el('padStatus').textContent = rateMode() ? '단가는 정수로 입력해 주세요.' : '수량은 소수 둘째 자리까지 입력할 수 있습니다.';
+  } else {
+    lastPadValue = padValue.value;
+    el('padStatus').textContent = padHint();
+  }
+  updateEntryPreview(true);
+};
+padValue.onkeydown = event => {
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    el('padApply').click();
+  }
+};
+const today = new Date();
+el('day').value = [today.getFullYear(), String(today.getMonth()+1).padStart(2,'0'), String(today.getDate()).padStart(2,'0')].join('-');
+const monthKey = (year,month) => String(year).padStart(4,'0')+'-'+String(month).padStart(2,'0');
+const currentMonth = () => {
+  const date = new Date();
+  return monthKey(date.getFullYear(),date.getMonth()+1);
+};
+function resumeMonth() {
+  const last = Object.keys(data.days).sort().at(-1);
+  return data.lastMonth || last?.slice(0,7) || currentMonth();
+}
+let selectedMonth = resumeMonth();
+el('reportMonth').innerHTML = Array.from({length:12},(_,i) =>
+  '<option value="'+(i+1)+'">'+(i+1)+'월</option>').join('');
+function syncMonthPicker() {
+  const [year,month] = selectedMonth.split('-').map(Number);
+  const start = Math.min(2026,year-5);
+  const end = Math.max(new Date().getFullYear()+10,year+5);
+  el('reportYear').innerHTML = Array.from({length:end-start+1},(_,i) =>
+    '<option value="'+(start+i)+'">'+(start+i)+'년</option>').join('');
+  el('reportYear').value = String(year);
+  el('reportMonth').value = String(month);
+}
+function setReportMonth(value) {
+  showRateEditor(false);
+  el('rateStatus').hidden = true;
+  selectedMonth = value;
+  syncMonthPicker();
+  render();
+}
+function stepMonth(offset) {
+  const [year,month] = selectedMonth.split('-').map(Number);
+  const date = new Date(year,month-1+offset,1);
+  setReportMonth(monthKey(date.getFullYear(),date.getMonth()+1));
+}
+const selectMonth = () => setReportMonth(monthKey(el('reportYear').value,el('reportMonth').value));
+el('reportYear').onchange = selectMonth;
+el('reportMonth').onchange = selectMonth;
+el('prevMonth').onclick = () => stepMonth(-1);
+el('nextMonth').onclick = () => stepMonth(1);
+el('currentMonth').onclick = () => setReportMonth(currentMonth());
+syncMonthPicker();
+function showRateEditor(open) {
+  el('ratesToggle').setAttribute('aria-expanded', String(open));
+  el('ratesToggle').textContent = open ? '단가 수정 닫기' : '⚙️ 단가 수정';
+  el('ratesEditor').hidden = !open;
+  if (open) {
+    el('ratesMonthLabel').textContent = selectedMonth.replace('-', '년 ')+'월';
+    const field = el('rateDate');
+    field.min = selectedMonth+'-01';
+    const [year,month] = selectedMonth.split('-').map(Number);
+    field.max = selectedMonth+'-'+new Date(year,month,0).getDate();
+    field.value = Object.keys(data.rateChanges).filter(d => d.startsWith(selectedMonth+'-')).sort().at(-1) || field.min;
+    field.onchange = () => items.forEach((_,i) => setNumber('r',i,ratesOn(data,field.value)[i]));
+    field.onchange();
+    el('rateStatus').hidden = true;
+    el('rButton0').focus();
+  }
+}
+el('ratesToggle').onclick = () => showRateEditor(el('ratesEditor').hidden);
+const fixedHolidays = {
+  '01-01':'신정','03-01':'삼일절','05-01':'노동절','05-05':'어린이날','06-06':'현충일',
+  '07-17':'제헌절','08-15':'광복절','10-03':'개천절','10-09':'한글날','12-25':'성탄절'
+};
+function dayInfo(date) {
+  const year = date.slice(0,4);
+  const shortDate = date.slice(5);
+  const weekday = new Date(date+'T00:00:00Z').getUTCDay();
+  const holiday = koreanHolidays(Number(year))[shortDate];
+  return {
+    weekday: '일월화수목금토'[weekday],
+    holiday,
+    style: holiday || weekday === 0 ? 'date-holiday' : weekday === 6 ? 'date-saturday' : ''
+  };
+}
+let loadedDay;
+function loadDay() {
+  loadedDay = el('day').value;
+  document.querySelectorAll('[data-offset]').forEach(button => {
+    button.setAttribute('aria-pressed', String(loadedDay === localDay(Number(button.dataset.offset))));
+  });
+  const date = el('day').value;
+  const info = date ? dayInfo(date) : null;
+  el('dayText').textContent = date ? date.replaceAll('-', '.') : '날짜 선택';
+  el('dayNote').textContent = info ? info.weekday+'요일'+(info.holiday ? ' · '+info.holiday : '') : '';
+  el('dayNote').className = 'calendar-note muted '+(info?.style || '');
+  const values = data.days[date];
+  items.forEach((_,i) => setNumber('q', i, values?.[i] || ''));
+  el('entryStatus').textContent = '';
+  el('deleteRecord').hidden = !Object.hasOwn(data.days,date);
+  updateEntryPreview();
+}
+function updateEntryPreview(includeDraft = false) {
+  const values = items.map((_,i) => Number(el('q'+i).value));
+  if (includeDraft && !rateMode()) values[activeField.index] = Number(padValue.value) || 0;
+  const rates = ratesOn(data,el('day').value);
+  rates.forEach((price,i) => el('price'+i).textContent = '단가 '+won.format(price)+'원/kg');
+  el('dayScope').textContent = loadedDay === localDay(0) ? '오늘 ' : '';
+  const weight = format.format(values.reduce((sum,value) => sum+value,0))+' kg';
+  const amount = won.format(values.reduce((sum,value,i) => sum+value*rates[i],0))+'원';
+  el('entryWeight').textContent = weight;
+  el('entryAmount').textContent = amount;
+  el('padPreview').textContent = rateMode() ? '' : '합계 '+weight+' · 예상 금액 '+amount;
+}
+let workedOnly = true;
+function filterRows(only) {
+  workedOnly = only;
+  el('worked').setAttribute('aria-pressed',String(only));
+  el('allDays').setAttribute('aria-pressed',String(!only));
+  for (const row of el('records').rows) row.hidden = only && row.dataset.empty === 'true';
+  el('emptyDays').hidden = !only || el('records').querySelector('tr:not([hidden])') !== null;
+}
+el('worked').onclick = () => filterRows(true);
+el('allDays').onclick = () => filterRows(false);
+function dailyAmount(date) {
+  const prices = ratesOn(data,date);
+  return data.days[date].reduce((sum,value,i) => sum+value*prices[i],0);
+}
+function render() {
+
+  const dates = Object.keys(data.days).filter(date => date.slice(0,7) === selectedMonth).sort().reverse();
+  const sums = items.map((_,i) => dates.reduce((sum,date) => sum + data.days[date][i],0));
+  const amounts = items.map(() => 0);
+  for (const date of dates) {
+    const prices = ratesOn(data,date);
+    items.forEach((_,i) => amounts[i] += data.days[date][i]*prices[i]);
+  }
+  const totalAmount = amounts.reduce((sum,value) => sum+value,0);
+  const weight = sums.reduce((sum,value) => sum+value,0);
+  el('summaryTitle').textContent = selectedMonth.slice(0,4)+'년 '+Number(selectedMonth.slice(5))+'월 예상 정산 금액';
+  el('workDays').textContent = dates.length+'일';
+  el('weight').textContent = format.format(weight)+' kg';
+  el('average').textContent = format.format(dates.length ? weight/dates.length : 0)+' kg';
+  el('total').textContent = won.format(totalAmount)+'원';
+  el('breakdown').innerHTML = items.map((name,i) => '<div class="row"><strong>'+name+'</strong><span>'+format.format(sums[i])+' kg · '+won.format(amounts[i])+'원</span></div>').join('');
+  el('holidayCoverage').hidden = !selectedMonth || Boolean(lunarDates[selectedMonth.slice(0,4)]);
+  el('records').replaceChildren();
+  el('tableHead').innerHTML = '<tr><th scope="col">날짜</th>'+items.map(name => '<th scope="col">'+name+' (kg)</th>').join('')+'<th scope="col">합계 (kg)</th><th scope="col">금액 (원)</th></tr>';
+  if (!selectedMonth) {
+    el('tableTitle').textContent = '정산 월을 선택하세요';
+    el('tableFoot').replaceChildren();
+    return;
+  }
+  const [year, month] = selectedMonth.split('-').map(Number);
+  const daysInMonth = new Date(year, month, 0).getDate();
+  el('tableTitle').textContent = year+'년 '+month+'월 작업 기록';
+  const sum = values => values.reduce((a,b) => a+b,0);
+
+  const cells = (values, formatter, muteZero = false) => values.map(value => muteZero && value === 0 ? '<td class="zero-value" aria-label="0">-</td>' : '<td>'+formatter.format(value)+'</td>').join('');
+  const rows = document.createDocumentFragment();
+  for (let dayNumber = 1; dayNumber <= daysInMonth; dayNumber++) {
+    const date = selectedMonth+'-'+String(dayNumber).padStart(2,'0');
+    const values = data.days[date];
+    const row = document.createElement('tr');
+    const dateCell = document.createElement('th');
+    dateCell.scope = 'row';
+    const button = document.createElement('button');
+    const info = dayInfo(date);
+    row.dataset.empty = String(!values);
+    row.className = info.style;
+    button.textContent = month+'/'+dayNumber+' ('+info.weekday+')';
+    button.setAttribute('aria-label',date+(values ? ' 기록 수정' : ' 기록 입력'));
+    button.onclick = () => {switchDay(date); if (loadedDay !== date) return; navigate('entry'); el('day').focus();};
+    if (date === localDay(0)) {
+      button.setAttribute('aria-current','date');
+      dateCell.classList.add('today');
+    }
+    dateCell.append(button);
+    if (info.holiday) {
+      const label = document.createElement('span');
+      label.className = 'holiday-name';
+      label.textContent = info.holiday;
+      dateCell.append(label);
+    }
+    row.append(dateCell);
+    row.insertAdjacentHTML('beforeend', values
+      ? cells(values,format,true)+cells([sum(values)],format)+cells([dailyAmount(date)],won)
+      : '<td></td>'.repeat(items.length+2));
+    rows.append(row);
+  }
+  el('records').append(rows);
+  filterRows(workedOnly);
+  updateReport([...dates].reverse(),sums,totalAmount,weight,year,month,daysInMonth);
+  el('tableFoot').innerHTML =
+    '<tr><th scope="row">월 수량</th>'+cells([...sums,sum(sums)],format)+'<td></td></tr>'+
+    '<tr><th scope="row">월 금액</th>'+cells(amounts,won)+'<td></td>'+cells([totalAmount],won)+'</tr>';
+}
+el('saveImage').onclick = async () => {
+  const month = selectedMonth;
+  if (!month) {
+    el('imageStatus').textContent = '정산 월을 먼저 선택하세요.';
+    return;
+  }
+  const rows = Array.from(el('history').querySelectorAll('tr'), row =>
+    ({cells:Array.from(row.cells, cell => Array.from(cell.children, child => child.textContent).join(' ') || cell.textContent.trim()), style:row.className}));
+  const changes = Object.keys(data.rateChanges).filter(d => d.startsWith(month+'-') && !d.endsWith('-01')).sort();
+  rows.splice(1,0,...[month+'-01',...changes].map(date => ({
+    cells:[date.slice(5).replace('-','/')+'부터 (원/kg)',...ratesOn(data,date).map(value => won.format(value)),'',''],style:'export-rates'
+  })));
+  const widths = [209,112,112,112,112,112,127,146];
+  const margin = 36;
+  const rowHeight = 46;
+  const tableWidth = widths.reduce((sum,width) => sum + width,0);
+  const tableTop = 118;
+  const width = tableWidth + 2*margin;
+  const height = tableTop + rows.length*rowHeight + margin;
+  if (document.fonts) await Promise.all([document.fonts.load('700 19px Pretendard'),document.fonts.load('700 19px Numbers','123kg')]).catch(() => {});
+  const canvas = document.createElement('canvas');
+  canvas.width = width*2;
+  canvas.height = height*2;
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2,2);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0,0,width,height);
+  ctx.fillStyle = '#1a6d53';
+  ctx.font = 'bold 36px Pretendard, "Malgun Gothic", system-ui, sans-serif';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(el('tableTitle').textContent,margin,66);
+  rows.forEach(({cells,style},i) => {
+    const y = tableTop + i*rowHeight;
+    const isTotal = i >= rows.length-2;
+    const isRates = style === 'export-rates';
+    const holiday = style === 'date-holiday';
+    const saturday = style === 'date-saturday';
+    ctx.fillStyle = i === 0 ? '#1a6d53' : isTotal ? '#d9f3e5' : isRates ? '#f5f8f6' : '#ffffff';
+    ctx.fillRect(margin,y,tableWidth,rowHeight);
+    if (i !== 0) {
+      ctx.fillStyle = isTotal ? '#bfe7d4' : isRates ? '#d8e4ef' : holiday ? '#f3c3c9'
+        : saturday ? '#bdd8fa' : '#e6edf4';
+      ctx.fillRect(margin,y,widths[0],rowHeight);
+    }
+
+    ctx.fillStyle = i === 0 ? '#ffffff' : '#202933';
+    let x = margin;
+    cells.forEach((value,j) => {
+      ctx.fillStyle = i === 0 ? '#ffffff' : j === 0 && holiday ? '#a52b31'
+        : j === 0 && saturday ? '#24569b' : value === '-' ? '#8a939e' : '#202933';
+      ctx.letterSpacing = i === 0 || j === 0 ? '0px' : '0.3px';
+      ctx.textAlign = j === 0 ? 'left' : i === 0 ? 'center' : 'right';
+      ctx.font = 'bold 19px Numbers, Pretendard, "Malgun Gothic", system-ui, sans-serif';
+      ctx.fillText(value,j === 0 ? x+12 : i === 0 ? x+widths[j]/2 : x+widths[j]-12,y+rowHeight/2,widths[j]-24);
+      x += widths[j];
+    });
+    ctx.strokeStyle = '#aab8c6';
+    let cellLeft = margin;
+    widths.forEach(cellWidth => {
+      ctx.strokeRect(cellLeft,y,cellWidth,rowHeight);
+      cellLeft += cellWidth;
+    });
+  });
+  const filename = month+'-작업장부.png';
+  shareLedger(canvas,filename);
+};
+function save(next, messageId, message = '저장했습니다.', restoring = false) {
+  try {
+    if (storageUnreadable && !restoring) throw new Error('unreadable');
+    localStorage.setItem(key,JSON.stringify(next));
+  } catch {
+    el(messageId).textContent = '브라우저에 저장하지 못했습니다. 저장 공간과 브라우저 설정을 확인해 주세요.';
+    return false;
+  }
+  data = next;
+  storageUnreadable = false;
+  render();
+  updateEntryPreview();
+  el('deleteRecord').hidden = !Object.hasOwn(data.days,el('day').value);
+  el(messageId).textContent = message;
+  return true;
+}
+el('entryForm').onsubmit = event => {
+  event.preventDefault();
+  const date = el('day').value;
+  const values = items.map((_,i) => Number(el('q'+i).value));
+  const next = structuredClone(data);
+  if (values.some(Boolean)) {
+    next.days[date] = values;
+
+  } else {
+    if (data.days[date]) el('deleteRecord').click();
+    else el('entryStatus').textContent = '작업한 품목의 수량을 입력해 주세요.';
+    return;
+  }
+  next.lastMonth = date.slice(0,7);
+  showRateEditor(false);
+  el('rateStatus').hidden = true;
+  selectedMonth = date.slice(0,7);
+  syncMonthPicker();
+  save(next,'entryStatus',date.replaceAll('-','.')+' 수량을 저장했습니다.');
+};
+el('deleteRecord').onclick = () => {
+  const date = el('day').value;
+  if (!Object.hasOwn(data.days,date) || !confirm(date+' 작업 기록을 삭제할까요?')) return;
+  const next = structuredClone(data);
+  delete next.days[date];
+  if (!Object.keys(next.days).some(day => day.startsWith(next.lastMonth))) delete next.lastMonth;
+  if (save(next,'entryStatus')) {
+    loadDay();
+    el('entryStatus').textContent = '기록을 삭제했습니다.';
+  }
+};
+el('ratesForm').onsubmit = event => {
+  event.preventDefault();
+  const next = structuredClone(data);
+  const date = el('rateDate').value;
+  if (!date.startsWith(selectedMonth+'-')) return;
+
+  next.rateChanges[date] = items.map((_,i) => Number(el('r'+i).value));
+  if (save(next,'rateStatus',date+'부터 적용할 단가를 저장했습니다.')) showRateEditor(false);
+  el('rateStatus').hidden = false;
+};
+el('exportBackup').onclick = () => {
+  if (storageUnreadable) {
+    el('backupStatus').textContent = '저장된 기록을 읽지 못해 백업할 수 없습니다. 기존 백업을 불러오거나 브라우저 저장 설정을 확인해 주세요.';
+    return;
+  }
+  const backup = {app:'work-ledger',exportedAt:new Date().toISOString(),...data};
+  const url = URL.createObjectURL(new Blob([JSON.stringify(backup,null,2)],{type:'application/json'}));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = '작업장부-백업-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json';
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url),60000);
+  el('backupStatus').textContent = '전체 기록과 월별 단가의 JSON 다운로드를 시작했습니다.';
+};
+el('importBackup').onclick = () => el('backupFile').click();
+el('backupFile').onchange = async () => {
+  const file = el('backupFile').files[0];
+  if (!file) return;
+  try {
+    if (file.size > 10*1024*1024) throw new Error('too large');
+    const next = normalizeLedger(JSON.parse(await file.text()));
+    if (!confirm('백업의 작업 기록 '+Object.keys(next.days).length+'일과 단가 설정으로 현재 전체 기록을 덮어쓸까요?')) return;
+    if (save(next,'backupStatus','백업을 불러왔습니다.',true)) {
+      setReportMonth(resumeMonth());
+      el('rateStatus').hidden = true;
+      loadDay();
+    }
+  } catch {
+    el('backupStatus').textContent = '유효한 작업 장부 JSON 백업 파일을 선택해 주세요. 파일은 10MB까지 불러올 수 있습니다.';
+  } finally {
+    el('backupFile').value = '';
+  }
+};
+function showPage() {
+  const page = location.hash === '#entry' ? 'entry' : 'report';
+  const entering = page === 'entry';
+  el('entryPanel').hidden = !entering;
+  el('reportPanel').hidden = entering;
+  el('history').hidden = entering;
+  el('entryTab').setAttribute('aria-current', entering ? 'page' : 'false');
+  el('reportTab').setAttribute('aria-current', entering ? 'false' : 'page');
+  document.title = (entering ? '수량 입력' : '월별 정산')+' | 우리 작업 장부';
+  window.scrollTo(0,0);
+}
+function navigate(page) {
+  const next = '#'+page;
+  if (location.hash !== next) history.pushState(null,'',next);
+  showPage();
+}
+for (const page of ['entry','report']) {
+  el(page+'Tab').onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    navigate(page);
+  };
+}
+window.addEventListener('popstate',showPage);
+window.addEventListener('hashchange',showPage);
+showPage();
+function localDay(offset) {
+  const now = new Date();
+  now.setDate(now.getDate()+offset);
+  return monthKey(now.getFullYear(),now.getMonth()+1)+'-'+String(now.getDate()).padStart(2,'0');
+}
+function switchDay(date) {
+  const saved = data.days[loadedDay] || [];
+  const dirty = items.some((_,i) => Number(el('q'+i).value) !== (saved[i] || 0));
+  if (date === loadedDay || (dirty && !confirm('저장하지 않은 수량을 지우고 날짜를 바꿀까요?'))) {
+    el('day').value = loadedDay;
+    return;
+  }
+  el('day').value = date;
+  loadDay();
+}
+el('day').onchange = () => switchDay(el('day').value);
+document.querySelectorAll('[data-offset]').forEach(button => {
+  button.onclick = () => switchDay(localDay(Number(button.dataset.offset)));
+});
+loadDay(); render();
+</script>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
